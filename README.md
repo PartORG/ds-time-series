@@ -1,94 +1,119 @@
 # ds-time-series
 
-Analyze and visualize time series data using Jupyter Notebooks, with a focus on stock prices and temperature trends. This project provides hands-on experience with essential libraries like pandas, matplotlib, and scikit-learn.
+Analyze and forecast time series data using Jupyter Notebooks, with a focus on stock prices and moving averages. This project is designed for data scientists and analysts looking to gain hands-on experience with time series analysis techniques.
 
 ## Table of Contents
-1. [Features](#features)
-2. [How It Works](#how-it-works)
-3. [Technology Stack](#technology-stack)
-4. [Requirements](#requirements)
-5. [Installation](#installation)
-6. [Configuration](#configuration)
-7. [Quick Start](#quick-start)
-8. [Usage](#usage)
-9. [Project Structure](#project-structure)
-10. [Development](#development)
-11. [Testing](#testing)
-12. [Limitations](#limitations)
-13. [License](#license)
+- [Features](#features)
+- [How It Works](#how-it-works)
+- [Technology Stack](#technology-stack)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Configuration](#configuration)
+- [Quick Start](#quick-start)
+- [Usage](#usage)
+- [Project Structure](#project-structure)
+- [Development](#development)
+- [Limitations](#limitations)
+- [License](#license)
 
 ## Features
-### Time Series Analysis and Visualization
-- **EDA with Time Series**: Explore time series data using exploratory data analysis techniques.
-- **Stock Price Analysis**: Analyze stock prices over time, including trends and anomalies.
-- **Moving Average Animation**: Visualize moving average calculations with interactive animations.
-- **Time Series Decomposition**: Break down time series into trend, seasonal, and residual components.
+### Time Series Analysis and Forecasting
+This project provides a comprehensive guide to time series analysis, focusing on stock price examples and moving averages. It includes visualizations and animations to enhance understanding of the concepts discussed in each notebook.
+
+### Jupyter Notebook Environment for Interactive Data Exploration
+The repository is structured around a series of Jupyter Notebooks that guide users through time series analysis. Each notebook covers different aspects of time series, from basic EDA to advanced forecasting techniques.
 
 ## How It Works
-This project uses Jupyter Notebooks to guide you through the analysis of time series data. Each notebook focuses on a specific aspect of time series analysis, from basic EDA to advanced decomposition techniques.
+The project consists of several Jupyter Notebooks that cover various topics in time series analysis. Users can work through the notebooks in sequence to gain a comprehensive understanding of the subject matter.
 
 ## Technology Stack
 
 | Technology | Purpose |
 |------------|---------|
-| **Jupyter Notebook** | Interactive environment for data analysis and visualization. |
+| **Jupyter Notebook** | Interactive environment for data exploration and visualization. |
 | **Matplotlib** | For creating static, animated, and interactive visualizations in Python. |
 | **Pandas** | Data manipulation and analysis library. |
 | **NumPy** | Fundamental package for scientific computing with Python. |
-| **Seaborn** | Statistical data visualization library based on matplotlib. |
+| **Seaborn** | Statistical data visualization library based on Matplotlib. |
 | **Statsmodels** | Provides classes and functions for the estimation of many different statistical models, as well as for conducting statistical tests, and statistical data exploration. |
 | **Scikit-learn** | Simple and efficient tools for predictive data analysis. |
-| **Altair** | Declarative statistical visualization library. |
-| **pmdarima** | Python wrapper around ARIMA modeling with auto-selection of parameters.
+| **Altair** | Declarative statistical visualization library for Python. |
+| **Pmdarima** | ARIMA modeling in Python with a focus on practical applications. |
 
 ## Requirements
-- Python 3.11.3
+To run this project, you need to have the following installed:
+- Python 3.11.3 (or later)
 - Jupyter Notebook
-- ffmpeg (for video generation)
+- FFmpeg (for video generation)
 
 ## Installation
-### macOS
+### Using Makefile
+The repository includes a `Makefile` that simplifies the setup process. To set up your environment, run:
+
 ```bash
 make setup
+```
+
+After running the make command, activate the virtual environment:
+
+```bash
 source .venv/bin/activate
 ```
 
-### WindowsOS
-For PowerShell CLI:
-```PowerShell
-pyenv local 3.11.3
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install --upgrade pip
-pip install -r requirements.txt
+### Manual Setup
+If you prefer manual installation, follow these steps:
+
+1. Install Python 3.11.3 using `pyenv` or any other method.
+2. Create a virtual environment and activate it:
+    ```bash
+    pyenv local 3.11.3
+    python -m venv .venv
+    source .venv/bin/activate
+    ```
+3. Install the required packages:
+    ```bash
+    pip install --upgrade pip
+    pip install -r requirements.txt
+    ```
+
+### Installing FFmpeg
+Ensure you have FFmpeg installed on your system. You can check the version by running:
+
+```sh
+ffmpeg -version
 ```
 
-For Git-bash CLI:
-```BASH
-pyenv local 3.11.3
-python -m venv .venv
-source .venv/Scripts/activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
+If not installed, follow the instructions for your operating system:
+- **macOS**: Use Homebrew to install FFmpeg.
+    ```sh
+    brew update
+    brew install ffmpeg
+    ```
+- **Windows**: Use Chocolatey to install FFmpeg.
+    ```sh
+    choco upgrade chocolatey
+    choco install ffmpeg
+    ```
 
 ## Configuration
-No specific configuration files are required.
+No specific configuration is required for this project. The environment setup script handles all necessary configurations.
 
 ## Quick Start
-1. Fork the repository.
-2. Clone your fork to your local machine.
-3. Run `make setup` to set up the environment.
-4. Activate the virtual environment and start Jupyter Notebook:
-   ```bash
-   source .venv/bin/activate
-   jupyter notebook
-   ```
+To get started, follow these steps:
+
+1. Fork the repository and clone it to your local machine.
+2. Set up your environment as described in the [Installation](#installation) section.
+3. Open the Jupyter Notebooks in sequence:
+    - `01_Intro_EDA_Time_Series.ipynb`
+    - `02_Time_Series_Stock_Price.ipynb`
+    - `03_Time_Series_Moving_Average.ipynb`
+    - `04_Time_Series_Decompose_Smoothing.ipynb`
 
 ## Usage
-Open each Jupyter Notebook in sequence to follow along with the time series analysis tasks.
+Each Jupyter Notebook provides detailed instructions and examples. You can run the cells in sequence to explore time series data, perform analysis, and visualize results.
 
 ## Project Structure
+
 ```
 ds-time-series/
 ├── .github/workflows/
@@ -108,29 +133,18 @@ ds-time-series/
 ├── Makefile
 ├── README.md
 ├── data.zip
-├── requirements.txt
-└── visualisations/
-    ├── Basel_Temp_MA_Smoothing.png
-    ├── Basel_Temp_TSA_decomp.png
-    ├── Basel_Temp_daily.png
-    ├── Basel_Temp_hourly.png
-    ├── Basel_Temp_polar.png
-    ├── Basel_Yearly_Temperature.png
-    ├── MA_exp.mp4
-    ├── MA_exp_outlier.mp4
-    ├── MA_exp_outlier_large.mp4
-    └── MA_exp_outlier_small.mp4
+└── requirements.txt
 ```
 
-## Development
-This project is open-source and contributions are welcome. Please follow the guidelines in the [CONTRIBUTING.md](https://github.com/PartORG/ds-time-series/blob/main/CONTRIBUTING.md) file.
+- **.github/workflows/**: Contains GitHub Actions workflows for automation.
+- **Makefile**: Automates the setup process.
+- **requirements.txt**: Lists all required Python packages.
 
-## Testing
-No tests are currently available for this project.
+## Development
+The project is designed to be easily extendable and modifiable. Contributions are welcome!
 
 ## Limitations
-- The project assumes a basic understanding of Python and time series analysis.
-- Video generation requires ffmpeg to be installed on your system.
+This project focuses on basic time series analysis techniques and may not cover advanced topics in depth.
 
 ## License
-This project is licensed under the MIT License. See the [LICENSE](https://github.com/PartORG/ds-time-series/blob/main/LICENSE) file for details.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
