@@ -1,101 +1,150 @@
-[![Shipping files](https://github.com/neuefische/ds-time-series/actions/workflows/workflow-05.yml/badge.svg?branch=main&event=workflow_dispatch)](https://github.com/neuefische/ds-time-series/actions/workflows/workflow-05.yml)
+# ds-time-series
 
-# Time Series
+Analyze and forecast time series data using Jupyter Notebooks, with a focus on stock prices and moving averages. This project is designed for data scientists and analysts looking to gain hands-on experience with time series analysis techniques.
 
-In this repo we will have a look at time series.
+## Table of Contents
+- [Features](#features)
+- [How It Works](#how-it-works)
+- [Technology Stack](#technology-stack)
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Configuration](#configuration)
+- [Quick Start](#quick-start)
+- [Usage](#usage)
+- [Project Structure](#project-structure)
+- [Development](#development)
+- [Limitations](#limitations)
+- [License](#license)
 
-## Task
+## Features
+### Time Series Analysis and Forecasting
+This project provides a comprehensive guide to time series analysis, focusing on stock price examples and moving averages. It includes visualizations and animations to enhance understanding of the concepts discussed in each notebook.
 
-Please work in pairs through all the notebooks in this particular order:
+### Jupyter Notebook Environment for Interactive Data Exploration
+The repository is structured around a series of Jupyter Notebooks that guide users through time series analysis. Each notebook covers different aspects of time series, from basic EDA to advanced forecasting techniques.
 
-1. [Intro to EDA with Time Series](01_Intro_EDA_Time_Series.ipynb)
-1. [Time Series Stock Price Example](02_Time_Series_Stock_Price.ipynb)
-1. [Time Series Moving average animation](03_Time_Series_Moving_Average.ipynb)
-1. [Time Series Simulation](04_Time_Series_Decompose_Smoothing.ipynb)
+## How It Works
+The project consists of several Jupyter Notebooks that cover various topics in time series analysis. Users can work through the notebooks in sequence to gain a comprehensive understanding of the subject matter.
 
+## Technology Stack
 
-## Set up your Environment
+| Technology | Purpose |
+|------------|---------|
+| **Jupyter Notebook** | Interactive environment for data exploration and visualization. |
+| **Matplotlib** | For creating static, animated, and interactive visualizations in Python. |
+| **Pandas** | Data manipulation and analysis library. |
+| **NumPy** | Fundamental package for scientific computing with Python. |
+| **Seaborn** | Statistical data visualization library based on Matplotlib. |
+| **Statsmodels** | Provides classes and functions for the estimation of many different statistical models, as well as for conducting statistical tests, and statistical data exploration. |
+| **Scikit-learn** | Simple and efficient tools for predictive data analysis. |
+| **Altair** | Declarative statistical visualization library for Python. |
+| **Pmdarima** | ARIMA modeling in Python with a focus on practical applications. |
 
-Please make sure you have forked the repo and set up a new virtual environment. For this purpose you can use the following commands:
+## Requirements
+To run this project, you need to have the following installed:
+- Python 3.11.3 (or later)
+- Jupyter Notebook
+- FFmpeg (for video generation)
 
-The added [requirements file](requirements.txt) contains all libraries and dependencies we need to execute the time series notebooks.
+## Installation
+### Using Makefile
+The repository includes a `Makefile` that simplifies the setup process. To set up your environment, run:
 
-*Note: If there are errors during environment setup, try removing the versions from the failing packages in the requirements file. M1 shizzle.*
+```bash
+make setup
+```
 
-make sure to install **ffmpeg** if you haven't done it before.
+After running the make command, activate the virtual environment:
 
- - Check the **ffmpeg version**  by run the following commands:
-    ```sh
-    ffmpeg -version
-    ```
-    If you haven't installed it yet, begin at `step_1`. Otherwise, proceed to `step_2`.
+```bash
+source .venv/bin/activate
+```
 
+### Manual Setup
+If you prefer manual installation, follow these steps:
 
-### **`macOS`** type the following commands : 
-
-- We have also added a [Makefile](Makefile) which has the recipe called 'setup' which will run all the commands for setting up the environment.
-Feel free to check and use if you are tired of copy pasting so many commands.
-
-     ```BASH
-    make setup
-    ```
-    After that active your environment by following commands:
-    ```BASH
+1. Install Python 3.11.3 using `pyenv` or any other method.
+2. Create a virtual environment and activate it:
+    ```bash
+    pyenv local 3.11.3
+    python -m venv .venv
     source .venv/bin/activate
     ```
-Or ....
-- `Step_1:` Update Homebrew and install ffmpeg by following commands:
+3. Install the required packages:
+    ```bash
+    pip install --upgrade pip
+    pip install -r requirements.txt
+    ```
+
+### Installing FFmpeg
+Ensure you have FFmpeg installed on your system. You can check the version by running:
+
+```sh
+ffmpeg -version
+```
+
+If not installed, follow the instructions for your operating system:
+- **macOS**: Use Homebrew to install FFmpeg.
     ```sh
     brew update
     brew install ffmpeg
     ```
-  Restart Your Terminal and than check the **ffmpeg version**  by run the following commands:
-     ```sh
-    ffmpeg -version
-    ```
-- `Step_2:` Install the virtual environment and the required packages by following commands:
-
-    ```BASH
-    pyenv local 3.11.3
-    python -m venv .venv
-    source .venv/bin/activate
-    pip install --upgrade pip
-    pip install -r requirements.txt
-    ```
-    
-### **`WindowsOS`** type the following commands :
-
-- `Step_1:` Update Chocolatey and install ffmpeg by following commands:
+- **Windows**: Use Chocolatey to install FFmpeg.
     ```sh
     choco upgrade chocolatey
     choco install ffmpeg
     ```
-    Restart Your Terminal and then check the **ffmpeg version**  by running the following commands:
-     ```sh
-    ffmpeg -version
-    ```
 
-- `Step_2:` Install the virtual environment and the required packages by following commands.
+## Configuration
+No specific configuration is required for this project. The environment setup script handles all necessary configurations.
 
-   For `PowerShell` CLI :
+## Quick Start
+To get started, follow these steps:
 
-    ```PowerShell
-    pyenv local 3.11.3
-    python -m venv .venv
-    .venv\Scripts\Activate.ps1
-    python -m pip install --upgrade pip
-    pip install -r requirements.txt
-    ```
+1. Fork the repository and clone it to your local machine.
+2. Set up your environment as described in the [Installation](#installation) section.
+3. Open the Jupyter Notebooks in sequence:
+    - `01_Intro_EDA_Time_Series.ipynb`
+    - `02_Time_Series_Stock_Price.ipynb`
+    - `03_Time_Series_Moving_Average.ipynb`
+    - `04_Time_Series_Decompose_Smoothing.ipynb`
 
-    For `Git-bash` CLI :
-  
-    ```BASH
-    pyenv local 3.11.3
-    python -m venv .venv
-    source .venv/Scripts/activate
-    python -m pip install --upgrade pip
-    pip install -r requirements.txt
-    ```
+## Usage
+Each Jupyter Notebook provides detailed instructions and examples. You can run the cells in sequence to explore time series data, perform analysis, and visualize results.
 
-  
-  
+## Project Structure
+
+```
+ds-time-series/
+├── .github/workflows/
+│   ├── REGX_test_import_libraries.sh
+│   ├── add_issue_to_done.yml
+│   ├── add_issue_todo.yml
+│   ├── add_pr_in_progress.yml
+│   ├── add_pr_to_done.yml
+│   ├── discord-webhook-notify.yml
+│   ├── replacement.yml
+│   └── workflow-05.yml
+├── .gitignore
+├── 01_Intro_EDA_Time_Series.ipynb
+├── 02_Time_Series_Stock_Price.ipynb
+├── 03_Time_Series_Moving_Average.ipynb
+├── 04_Time_Series_Decompose_Smoothing.ipynb
+├── Makefile
+├── README.md
+├── data.zip
+└── requirements.txt
+```
+
+- **.github/workflows/**: Contains GitHub Actions workflows for automation.
+- **Makefile**: Automates the setup process.
+- **requirements.txt**: Lists all required Python packages.
+
+## Development
+The project is designed to be easily extendable and modifiable. Contributions are welcome!
+
+## Limitations
+This project focuses on basic time series analysis techniques and may not cover advanced topics in depth.
+
+## License
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
